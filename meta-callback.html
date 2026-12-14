@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Back to Videonet</title><link rel="stylesheet" href="style.css">
+<main><header><img src="icon.png" alt=""><a href="./">Videonet</a></header>
+<h1>Back to Videonet…</h1>
+<p>Facebook has finished the login. This page passes it straight on to Videonet on your own computer; nothing is
+stored or sent anywhere else.</p>
+<p class="muted" id="manual" hidden>If Videonet does not open, make sure it is running, then <a id="go" href="#">continue to Videonet</a>.</p>
+</main>
+<script>
+// Facebook only sends live apps back to https addresses, so it lands here and we hand the login to Videonet on this PC.
+// Only the login's own fields pass on; the page keeps and sends nothing else.
+(function () {
+  var from = new URLSearchParams(location.search), to = new URLSearchParams();
+  ['code', 'state', 'error', 'error_code', 'error_reason', 'error_description'].forEach(function (k) {
+    if (from.has(k)) to.set(k, from.get(k));
+  });
+  var url = 'http://localhost:8197/api/social/meta/callback?' + to.toString();
+  document.getElementById('go').href = url;
+  history.replaceState(null, '', location.pathname);          // the code leaves the address bar and history
+  setTimeout(function () { document.getElementById('manual').hidden = false; }, 2500);
+  location.replace(url);
+})();
+</script>
